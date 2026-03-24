@@ -1,0 +1,42 @@
+{
+  "plugins": {
+    "allow": [
+      "lossless-claw",
+      "memory-lancedb"
+    ],
+    "slots": {
+      "memory": "memory-lancedb",
+      "contextEngine": "lossless-claw"
+    },
+    "entries": {
+      "lossless-claw": {
+        "enabled": true,
+        "config": {
+          "freshTailCount": 32,
+          "contextThreshold": 0.75,
+          "incrementalMaxDepth": -1
+        }
+      },
+      "memory-lancedb": {
+        "enabled": true,
+        "config": {
+          "embedding": {
+            "apiKey": "${OPENAI_API_KEY}",
+            "model": "text-embedding-3-small",
+            "dimensions": 1536
+          },
+          "dbPath": "/home/node/.openclaw/memory/lancedb",
+          "autoCapture": true,
+          "autoRecall": true,
+          "captureMaxChars": 500
+        }
+      }
+    },
+    "installs": {
+      "lossless-claw": {
+        "source": "npm",
+        "spec": "@martian-engineering/lossless-claw"
+      }
+    }
+  }
+}

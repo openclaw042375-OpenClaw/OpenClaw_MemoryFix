@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "qmd": {
+      "url": "http://host.docker.internal:8181/mcp"
+    }
+  }
+}

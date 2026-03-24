@@ -1,0 +1,43 @@
+# QMD Index Configuration for OpenClaw Memory Stack
+#
+# Instructions:
+# 1. Copy this file to your QMD config directory (e.g., /path/to/qmd-data/config/index.yml)
+# 2. Replace all /path/to/your/ placeholders with your actual paths
+# 3. Run: qmd update && qmd embed
+
+global_context: OpenClaw AI agent system knowledge base - multi-agent orchestration platform
+
+collections:
+  agent-workspaces:
+    path: /path/to/your/.openclaw/agency-agents
+    pattern: "**/*.md"
+    context:
+      /: Agent workspace files, task outputs, and artifacts produced by OpenClaw agents
+      "": AI agent task outputs, artifacts, and workspace files
+    includeByDefault: true
+
+  agent-definitions:
+    path: /path/to/your/.openclaw/agents
+    pattern: "**/*.md"
+    context:
+      /: Agent configuration files, persona definitions, and system prompts
+      "": Agent persona definitions, system prompts, and configuration files
+    includeByDefault: true
+
+  main-workspace:
+    path: /path/to/your/.openclaw/workspace
+    pattern: "**/*.md"
+    ignore:
+      - node_modules/**
+      - .git/**
+      - dist/**
+    context:
+      /: Main workspace documents, project files, and handover notes
+      "": Main workspace with project docs, handover notes, and identity files
+    includeByDefault: true
+
+  conversation-history:
+    path: /path/to/your/qmd-data/summaries
+    pattern: "**/*.md"
+    context:
+      "": Summarized conversation history across all OpenClaw agents
